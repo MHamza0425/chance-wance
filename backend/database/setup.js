@@ -20,7 +20,6 @@ db.serialize(() => {
     '  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP' +
     ')'
   );
-
   db.run(
     'CREATE TABLE IF NOT EXISTS admins (' +
     '  id INTEGER PRIMARY KEY AUTOINCREMENT,' +
@@ -30,7 +29,6 @@ db.serialize(() => {
     '  created_at DATETIME DEFAULT CURRENT_TIMESTAMP' +
     ')'
   );
-
   db.run(
     'CREATE TABLE IF NOT EXISTS payments (' +
     '  id INTEGER PRIMARY KEY AUTOINCREMENT,' +
@@ -49,7 +47,6 @@ db.serialize(() => {
     '  FOREIGN KEY (user_id) REFERENCES users(id)' +
     ')'
   );
-
   db.run(
     'CREATE TABLE IF NOT EXISTS tokens (' +
     '  id INTEGER PRIMARY KEY AUTOINCREMENT,' +
@@ -64,7 +61,6 @@ db.serialize(() => {
     '  FOREIGN KEY (draw_id) REFERENCES draws(id)' +
     ')'
   );
-
   db.run(
     'CREATE TABLE IF NOT EXISTS draws (' +
     '  id INTEGER PRIMARY KEY AUTOINCREMENT,' +
@@ -73,7 +69,7 @@ db.serialize(() => {
     '  prize_image TEXT,' +
     '  prize_specs TEXT,' +
     '  category TEXT,' +
-    '  total_tokens INTEGER DEFAULT 40,' +
+    '  total_tokens INTEGER DEFAULT 400,' +
     '  token_price REAL DEFAULT 100,' +
     '  draw_date DATETIME,' +
     '  is_active INTEGER DEFAULT 1,' +
@@ -82,7 +78,6 @@ db.serialize(() => {
     '  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP' +
     ')'
   );
-
   db.run(
     'CREATE TABLE IF NOT EXISTS winners (' +
     '  id INTEGER PRIMARY KEY AUTOINCREMENT,' +
@@ -100,42 +95,27 @@ db.serialize(() => {
     ')'
   );
 
-  db.run(
-    'CREATE TABLE IF NOT EXISTS announcements (' +
-    '  id INTEGER PRIMARY KEY AUTOINCREMENT,' +
-    '  title TEXT,' +
-    '  content TEXT,' +
-    '  created_at DATETIME DEFAULT CURRENT_TIMESTAMP' +
-    ')'
-  );
-
-  db.run(
-    'CREATE TABLE IF NOT EXISTS banners (' +
-    '  id INTEGER PRIMARY KEY AUTOINCREMENT,' +
-    '  title TEXT,' +
-    '  image_url TEXT,' +
-    '  link TEXT,' +
-    '  created_at DATETIME DEFAULT CURRENT_TIMESTAMP' +
-    ')'
-  );
-
   const hashedPassword = bcryptjs.hashSync('admin123', 10);
   db.run(
     'INSERT OR IGNORE INTO admins (username, password, email) VALUES (?, ?, ?)',
     ['admin', hashedPassword, 'admin@chancewance.com'],
-    (err) => { if (err) console.error('Error seeding admin:', err); else console.log('Admin account seeded'); }
+    (err) => { if (err) console.error('Error seeding admin:', err); else console.log('Admin seeded'); }
+  );
+
+  db.run(
+    'UPDATE draws SET total_tokens = 400 WHERE id = 1',
+    (err) => { if (!err) console.log('Updated draw to 400 tokens'); }
   );
 
   db.run(
     'INSERT OR IGNORE INTO draws (title, prize_name, prize_specs, category, total_tokens, token_price, draw_date, is_active, is_completed) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-    ['Redmi 13C Lucky Draw', 'Redmi 13C', '4GB RAM + 128GB Storage', 'mobile', 40, 100, new Date(Date.now() + 7*24*60*60*1000), 1, 0],
-    (err) => { if (err) console.error('Error seeding draw:', err); else console.log('Default draw seeded'); }
+    ['Redmi 13C Lucky Draw', 'Redmi 13C', '4GB RAM + 128GB Storage', 'mobile', 400, 100,
+     new Date(Date.now() + 30*24*60*60*1000).toISOString(), 1, 0],
+    (err) => { if (err) console.error('Draw seed error:', err); else console.log('Draw seeded with 400 tokens'); }
   );
 
   console.log('');
-  console.log('Database initialized successfully');
-  console.log('Admin account: admin / admin123');
-  console.log('Default draw created');
-  console.log('');
+  console.log('Database ready - 400 tokens per draw');
+  console.log('Admin: admin / admin123');
   db.close();
 });

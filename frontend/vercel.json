@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "builds": [{"src": "package.json", "use": "@vercel/static-build", "config": {"distDir": "build"}}],
+  "routes": [
+    {"src": "/service-worker.js", "headers": {"Cache-Control": "no-cache"}, "dest": "/service-worker.js"},
+    {"src": "/static/(.*)", "headers": {"Cache-Control": "public, max-age=31536000, immutable"}, "dest": "/static/$1"},
+    {"src": "/(.*)", "dest": "/index.html"}
+  ]
+}
