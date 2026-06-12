@@ -1,32 +1,26 @@
 {
   "short_name": "ChanceWance",
   "name": "Chance Wance - Lucky Draw",
-  "description": "Pakistan's #1 Lucky Draw Platform. Buy tokens and win prizes!",
+  "description": "Pakistan's #1 Lucky Draw Platform",
   "icons": [
-    {
-      "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
-    },
-    {
-      "src": "logo192.png",
-      "type": "image/png",
-      "sizes": "192x192",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "logo512.png",
-      "type": "image/png",
-      "sizes": "512x512",
-      "purpose": "any maskable"
-    }
+    { "src": "favicon.ico", "sizes": "64x64 32x32 24x24 16x16", "type": "image/x-icon" },
+    { "src": "logo192.png", "type": "image/png", "sizes": "192x192", "purpose": "any maskable" },
+    { "src": "logo512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
   ],
   "start_url": ".",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "theme_color": "#00e5a0",
   "background_color": "#0a0a0f",
-  "orientation": "portrait-primary",
-  "categories": ["entertainment", "lifestyle"],
+  "categories": ["entertainment","lifestyle"],
   "lang": "en-PK",
-  "scope": "/"
+  "scope": "/",
+  "prefer_related_applications": false,
+  "related_applications": [],
+  "screenshots": [],
+  "shortcuts": [
+    { "name": "Buy Tokens", "url": "/buy-tokens", "description": "Buy lucky draw tokens" },
+    { "name": "My Dashboard", "url": "/dashboard", "description": "View your tokens" },
+    { "name": "Live Draw", "url": "/draw", "description": "View current draw" }
+  ]
 }
